@@ -1,0 +1,72 @@
+[package]
+name = "mooni18n"
+version = "0.1.0"
+authors = ["DinaMoon"]
+edition = "2024"
+description = "Thread-safe, ergonomic Project Fluent internationalization (i18n) engine with multi-tier locale resolution, BCP-47 fallback chains, typed arguments, and sync/async scoping."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/DinaMoon/mooni18n"
+documentation = "https://docs.rs/mooni18n"
+readme = "README.md"
+keywords = ["i18n", "l10n", "fluent", "localization", "internationalization"]
+categories = ["internationalization", "localization"]
+publish = true
+exclude = [
+    "*.zip",
+    "*.tar",
+    "*.tar.gz",
+    "*.tgz",
+    "*.tar.bz2",
+    "*.tbz2",
+    "*.tar.xz",
+    "*.txz",
+    "*.7z",
+    "*.rar",
+    "*.gz",
+    "*.bz2",
+    "*.xz",
+    "*.zst",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["tokio", "sys-locale", "log"]
+# Enables async Tokio task-local locale scoping (TASK_LOCALE and with_task_locale)
+tokio = ["dep:tokio"]
+# Enables automatic host OS locale detection via sys-locale
+sys-locale = ["dep:sys-locale"]
+# Enables diagnostic logging for FTL parse, duplicate key, and formatting warnings
+log = ["dep:log"]
+
+[dependencies]
+# Project Fluent localization core
+fluent = "0.17"
+fluent-syntax = "0.12"
+intl-memoizer = "0.5"
+unic-langid = "0.9"
+
+# Error management
+thiserror = "2.0"
+
+# Optional async task-local scoping
+tokio = { version = "1", default-features = false, features = ["rt"], optional = true }
+
+# Optional host OS locale detection
+sys-locale = { version = "0.3", optional = true }
+
+# Optional diagnostic logging
+log = { version = "0.4", optional = true }
+
+[dev-dependencies]
+pretty_assertions = "1.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[profile.dev]
+opt-level = 0
+debug = 1
+
+[profile.dev.package."*"]
+opt-level = 3

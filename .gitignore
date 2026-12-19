@@ -1,0 +1,31 @@
+/target
+Cargo.lock
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tbz2
+*.tar.xz
+*.txz
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+*.zst
+
+# Temporary, backup, and log files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
